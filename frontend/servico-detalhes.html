@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes - ITO Hub</title>
+
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <meta name="theme-color" content="#1b4fff" />
+
+  <!-- Bootstrap CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Tema único do site -->
+  <link href="styles.css?v=4" rel="stylesheet" />
+  <link href="whatsapp-chat-styles.css?v=2" rel="stylesheet" />
+  <link href="copiar-codes.css?v=1" rel="stylesheet" />
+</head>
+
+
+<body class="ito-neo">
+  <!-- Matrix japonês -->
+  <canvas id="matrix-bg"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo 3d.png" alt="ITO Hub" class="brand-logo" />
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-label="Abrir menu"
+        title="Abrir menu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicos.html">Códigos</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item active"><a class="nav-link" href="servicos.html">Códigos</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="abrirChatbot(); return false;">Chat ito</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <nav class="bg-dark py-3 border-bottom matrix-overlay" style="border-bottom: 3px solid #000 !important;">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html" class="text-light">Home</a></li>
+        <li class="breadcrumb-item"><a href="servicos.html" class="text-light">Códigos</a></li>
+        <li class="breadcrumb-item active" id="breadcrumbTitle">Detalhe</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Detail Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="matrix-overlay p-4 p-md-5">
+        <div id="conteudoServico">
+          <div class="text-center py-5">
+            <div class="spinner-border text-success fs-1" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="mensagemErro" class="d-none text-center py-5">
+          <i class="bi bi-bug display-1 text-danger"></i>
+          <h2>404 - Tópico não encontrado</h2>
+          <a href="servicos.html" class="btn btn-neon">Voltar para lista</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2024 ITO Hub. <i class="bi bi-lightning-charge text-warning"></i></p>
+    </div>
+  </footer>
+
+  <!-- Floating Chat button -->
+  <button
+    class="chatbot-float position-fixed bottom-0 end-0 m-4 rounded-circle"
+    onclick="abrirChatbot()"
+    title="Chat com ito AI"
+    aria-label="Abrir chat"
+    type="button"
+  >
+    <i class="bi bi-chat-dots-fill fs-3"></i>
+  </button>
+
+  <!-- Modal Chatbot -->
+  <div class="modal fade" id="chatbotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content ito-neural">
+        <div class="neural-header">
+          <div class="neural-header-left">
+            <div class="ito-orb" aria-hidden="true">
+              <span class="ito-orb-core"></span>
+              <span class="ito-orb-ring"></span>
+              <span class="ito-orb-ring ito-orb-ring-2"></span>
+            </div>
+            <div class="neural-meta">
+              <div class="neural-title">ITO // NEURAL INTERFACE</div>
+              <div class="neural-status">
+                <span class="led led-on"></span>
+                <span class="neural-status-text">LINK ESTABLISHED</span>
+                <span class="neural-uptime" id="neuralUptime">00:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="neural-header-right">
+            <div class="neural-stat">
+              <div class="neural-stat-label">PING</div>
+              <div class="neural-stat-value" id="neuralPing">12<span>ms</span></div>
+            </div>
+            <div class="neural-stat">
+              <div class="neural-stat-label">SIG</div>
+              <div class="neural-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <button type="button" class="neural-close" data-bs-dismiss="modal" aria-label="Encerrar">
+              <span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="neural-body">
+          <div class="neural-side">
+            <div class="neural-side-block">
+              <div class="neural-side-label">SESSION</div>
+              <div class="neural-side-value">#A7-<span id="neuralSessionId">0000</span></div>
+            </div>
+            <div class="neural-side-block">
+              <div class="neural-side-label">MODE</div>
+              <div class="neural-side-value">ASSIST</div>
+            </div>
+            <div class="neural-side-block">
+              <div class="neural-side-label">PROTOCOL</div>
+              <div class="neural-side-value">IoT/v3</div>
+            </div>
+            <div class="neural-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+          </div>
+
+          <div class="neural-stream-wrap">
+            <div id="chatMessages" class="neural-stream"></div>
+            <div class="neural-suggestions" id="neuralSuggestions">
+              <button type="button" class="neural-chip" data-prompt="Arduino blink LED">// blink LED</button>
+              <button type="button" class="neural-chip" data-prompt="ESP32 wifi conectar">// ESP32 wifi</button>
+              <button type="button" class="neural-chip" data-prompt="DHT11 sensor temperatura">// DHT11</button>
+              <button type="button" class="neural-chip" data-prompt="MQTT publicar mensagem">// MQTT</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="neural-footer">
+          <div class="neural-prompt">
+            <span class="neural-prompt-symbol">&gt;_</span>
+            <input type="text" id="chatInput" class="neural-input" placeholder="ENTER QUERY..." autocomplete="off" />
+            <button class="neural-send" type="button" onclick="enviarMensagem()" aria-label="Transmitir">
+              <span class="neural-send-label">TRANSMIT</span>
+              <span class="neural-send-arrow">&#9654;</span>
+            </button>
+          </div>
+          <div class="neural-footnote">
+            <span>SHIFT+ENTER newline</span>
+            <span class="neural-dot">&bull;</span>
+            <span>END-TO-END ENCRYPTED</span>
+            <span class="neural-dot">&bull;</span>
+            <span>ITO core v3.14</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js?v=5"></script>
+
+  <script>
+    // Ao carregar esta página, exibe os detalhes do serviço
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof carregarDetalhesServico === 'function') {
+        carregarDetalhesServico();
+      }
+    });
+  </script>
+</body>
+</html>
+

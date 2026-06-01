@@ -1,0 +1,59 @@
+/* Botão minimalista e toolbar para copiar códigos */
+
+.code-block-stack{ display:flex; flex-direction:column; gap:14px; }
+
+.code-block-wrap{
+  border: 1px solid rgba(0,229,255,0.25);
+  background: rgba(0,0,0,0.15);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  padding: 12px;
+  clip-path: var(--hud-clip-sm);
+}
+
+.code-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.code-lang{
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: rgba(0,240,255,0.95);
+  text-shadow: 0 0 10px rgba(0,229,255,0.35);
+}
+
+.btn-copy{
+  border: 1px solid rgba(0,229,255,0.35) !important;
+  border-radius: 0 !important;
+  padding: 7px 10px !important;
+  background: rgba(0,229,255,0.06) !important;
+  color: var(--cyan) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.7rem !important;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow: none !important;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  cursor:pointer;
+}
+
+.btn-copy:hover{
+  transform: translateY(-1px);
+  background: rgba(0,229,255,0.12) !important;
+  box-shadow: 0 0 18px rgba(0,229,255,0.22) !important;
+  color: #ffffff !important;
+}
+
+.btn-copy:active{ transform: translateY(1px); }
+
+.code-block.no-code{ padding: 14px !important; }
+
